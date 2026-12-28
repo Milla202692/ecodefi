@@ -216,3 +216,49 @@ body {
 	color: #2F5A44 ;
 	margin-top: 10px ;
 }
+
+
+/* === ANIMATION FLOCONS === */
+.flocon {
+  position: fixed;
+  top: -30px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 9998;
+  animation: chute linear forwards;
+}
+
+@keyframes chute {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* === ANIMATION CANONS À CONFETTIS === */
+.confetti {
+  position: fixed;
+  bottom: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: explosionConfetti 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes explosionConfetti {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    /* Utilise les variables calculées en JavaScript pour la trajectoire */
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.8);
+    opacity: 0;
+  }
+}
+
+
